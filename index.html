@@ -129,9 +129,34 @@ section{padding:40px 0}.soft{background:var(--wash)}
 .study p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
 @media(max-width:820px){.studies{grid-template-columns:1fr}}
 @media(max-width:820px){.hero .grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.steps,.forwho,.stats,.depos{grid-template-columns:1fr}.sample{grid-template-columns:1fr}.book{transform:none}h1{font-size:1.8rem}h2{font-size:1.35rem}.heroart .big{font-size:2.6rem}}
+/* webview escape banner */
+#wvBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#14315c;color:#fff;padding:12px 14px;font-family:var(--sans);font-size:.92rem;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.25);align-items:center;gap:10px;justify-content:center;text-align:center}
+#wvBanner b{color:#ffd9a8}
+#wvBanner a{background:var(--coral);color:#fff;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:10px;white-space:nowrap;font-family:var(--head)}
+#wvBanner .x{position:absolute;right:10px;top:8px;color:#9fb3c8;font-size:1.2rem;cursor:pointer;background:none;border:0}
+/* sticky CTA mobile */
+#stickyCta{display:none}
+@media(max-width:820px){
+ #stickyCta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9998;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,49,92,.12);padding:9px 12px;align-items:center;gap:10px}
+ #stickyCta .p{flex:0 0 auto;line-height:1.1}
+ #stickyCta .p b{display:block;font-family:var(--head);color:var(--teal-d);font-size:1.15rem}
+ #stickyCta .p s{color:var(--muted);font-size:.72rem}
+ #stickyCta a{flex:1;background:var(--coral);color:#fff;text-decoration:none;font-family:var(--head);font-weight:800;text-align:center;padding:13px 10px;border-radius:12px;font-size:1rem;box-shadow:0 6px 16px rgba(255,107,94,.3)}
+ body{padding-bottom:76px}
+}
+.clickable{cursor:pointer}
 </style>
 </head>
 <body>
+<div id="wvBanner">
+<span>⚠️ Pra página funcionar 100%, <b>abra no seu navegador</b> (toque em ⋮ no canto → "Abrir no navegador").</span>
+<a id="wvOpen" href="#">Abrir agora</a>
+<button class="x" onclick="document.getElementById('wvBanner').style.display='none'">✕</button>
+</div>
+<div id="stickyCta">
+<div class="p"><b>R$19,99</b><s>de R$158</s></div>
+<a href="https://pay.cakto.com.br/fedw7ft_1543036">Quero o silêncio de volta →</a>
+</div>
 <div class="topbar">😴 O jeito de parar de roncar que não usa aparelho, remédio nem cirurgia</div>
 <div class="wrap"><div class="nav"><div class="logo">😴 Protocolo do <b>Silêncio</b></div><a class="btn" href="#oferta" style="padding:11px 20px">Começar →</a></div></div>
 
@@ -384,5 +409,33 @@ section{padding:40px 0}.soft{background:var(--wash)}
 </div></section>
 
 <div class="foot">© Durma Sem Roncar · material educativo digital · não substitui avaliação médica</div>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Twitter|GSA\//i.test(ua);
+  if (inApp) {
+    var b = document.getElementById('wvBanner');
+    if (b) b.style.display = 'flex';
+    var open = document.getElementById('wvOpen');
+    if (open) {
+      if (/Android/i.test(ua)) {
+        var u = location.href.replace(/^https?:\/\//, '');
+        open.setAttribute('href', 'intent://' + u + '#Intent;scheme=https;package=com.android.chrome;end');
+      } else {
+        open.textContent = 'toque em ⋮ → Abrir';
+        open.setAttribute('href', 'javascript:void(0)');
+      }
+    }
+  }
+  try {
+    var imgs = document.querySelectorAll('.hero img, .dcard img, .mcard img, img[src*="kit"], img[src*="tablet"], img[src*="hero-ronco"]');
+    imgs.forEach(function(el){
+      var card = el.closest('.mcard, .dcard') || el;
+      card.classList.add('clickable');
+      card.addEventListener('click', function(){ location.hash = '#oferta'; });
+    });
+  } catch(e){}
+})();
+</script>
 </body>
 </html>
