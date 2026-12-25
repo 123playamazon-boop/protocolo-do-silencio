@@ -106,6 +106,9 @@ section{padding:40px 0}.soft{background:var(--wash)}
 .dcard{width:300px;flex:0 0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 10px 24px rgba(20,49,92,.1)}
 .dcard img{width:100%;display:block}
 @media(max-width:820px){.dcard{width:250px}}
+.bacard{width:400px;flex:0 0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 24px rgba(20,49,92,.12)}
+.bacard img{width:100%;display:block}
+@media(max-width:820px){.bacard{width:300px}}
 /* entregáveis detalhados */
 .delivs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;text-align:left}
 .deliv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;gap:16px}
@@ -197,6 +200,27 @@ section{padding:40px 0}.soft{background:var(--wash)}
 </div>
 </div>
 <div class="wrap center"><a class="btn big" href="#oferta" style="margin-top:24px">Quero esse resultado →</a></div>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section><div class="wrap center">
+<div class="eyebrow">Antes e depois</div>
+<h2>A diferença na sua noite — em qualquer idade</h2>
+<p class="muted">Do ronco que acorda a casa ao sono em silêncio dos dois. (Imagens ilustrativas)</p>
+</div>
+<div class="marquee" style="margin-top:22px">
+<div class="track" style="animation-duration:50s">
+<div class="bacard"><img src="ba1.webp" alt="Antes e depois — casal jovem" loading="lazy"></div>
+<div class="bacard"><img src="ba2.webp" alt="Antes e depois — casal de meia-idade" loading="lazy"></div>
+<div class="bacard"><img src="ba3.webp" alt="Antes e depois — casal idoso" loading="lazy"></div>
+<div class="bacard"><img src="ba4.webp" alt="Antes e depois — acordar descansado" loading="lazy"></div>
+<div class="bacard"><img src="ba1.webp" alt="" loading="lazy"></div>
+<div class="bacard"><img src="ba2.webp" alt="" loading="lazy"></div>
+<div class="bacard"><img src="ba3.webp" alt="" loading="lazy"></div>
+<div class="bacard"><img src="ba4.webp" alt="" loading="lazy"></div>
+</div>
+</div>
+<div class="wrap center"><a class="btn big" href="#oferta" style="margin-top:24px">Quero dormir assim →</a></div>
 </section>
 
 <!-- MECANISMO -->
@@ -428,9 +452,9 @@ section{padding:40px 0}.soft{background:var(--wash)}
     }
   }
   try {
-    var imgs = document.querySelectorAll('.hero img, .dcard img, .mcard img, img[src*="kit"], img[src*="tablet"], img[src*="hero-ronco"]');
+    var imgs = document.querySelectorAll('.hero img, .dcard img, .mcard img, .bacard img, img[src*="kit"], img[src*="tablet"], img[src*="hero-ronco"]');
     imgs.forEach(function(el){
-      var card = el.closest('.mcard, .dcard') || el;
+      var card = el.closest('.mcard, .dcard, .bacard') || el;
       card.classList.add('clickable');
       card.addEventListener('click', function(){ location.hash = '#oferta'; });
     });
