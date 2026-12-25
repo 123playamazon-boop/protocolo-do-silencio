@@ -37,6 +37,16 @@ section{padding:40px 0}.soft{background:var(--wash)}
 .heroart{background:linear-gradient(160deg,#14315c,#1f9e8f);border-radius:22px;color:#eafaf7;padding:30px;text-align:center;box-shadow:0 18px 50px rgba(20,49,92,.25)}
 .heroart .big{font-family:var(--head);font-weight:900;font-size:3.4rem;line-height:1;margin:6px 0}
 .heroart .z{font-size:2.4rem;letter-spacing:6px;opacity:.9}
+.heroanim{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(20,49,92,.25)}
+.heroanim img{width:100%;display:block;border-radius:18px;animation:hbreath 7s ease-in-out infinite alternate}
+@keyframes hbreath{from{transform:scale(1)}to{transform:scale(1.045)}}
+.heroanim .snore{position:absolute;left:22%;top:33%;width:24%;height:30%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(150,210,255,.75),rgba(150,210,255,0) 66%);filter:blur(2px);animation:hsnore 1.25s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+@keyframes hsnore{0%,100%{opacity:.15;transform:translate(-50%,-50%) scale(.8)}50%{opacity:.85;transform:translate(-50%,-50%) scale(1.15)}}
+.heroanim .relief{position:absolute;right:0;top:0;width:50%;height:100%;animation:hrelief 5.5s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen;opacity:0}
+@keyframes hrelief{0%,45%{opacity:0}70%{opacity:1;background:radial-gradient(ellipse at 55% 42%,rgba(120,230,210,.4),rgba(31,158,143,0) 70%)}100%{opacity:0}}
+.heroanim .sweep{position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.4) 50%,transparent 58%);transform:translateX(-130%);animation:hsweep 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes hsweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){.heroanim img,.heroanim .snore,.heroanim .relief,.heroanim .sweep{animation:none}.heroanim .snore{opacity:.5}}
 .pill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--navy);font-weight:700;line-height:1.45;margin-top:16px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -135,7 +145,8 @@ section{padding:40px 0}.soft{background:var(--wash)}
 /* webview escape banner */
 #wvBanner{display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#14315c;color:#fff;padding:12px 14px;font-family:var(--sans);font-size:.92rem;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.25);align-items:center;gap:10px;justify-content:center;text-align:center}
 #wvBanner b{color:#ffd9a8}
-#wvBanner a{background:var(--coral);color:#fff;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:10px;white-space:nowrap;font-family:var(--head)}
+#wvBanner a{background:var(--coral);color:#fff;text-decoration:none;font-weight:800;padding:8px 14px;border-radius:10px;white-space:nowrap;font-family:var(--head);animation:wvpulse 1.4s ease-in-out infinite}
+@keyframes wvpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,94,.6)}50%{box-shadow:0 0 0 7px rgba(255,107,94,0)}}
 #wvBanner .x{position:absolute;right:10px;top:8px;color:#9fb3c8;font-size:1.2rem;cursor:pointer;background:none;border:0}
 /* sticky CTA mobile */
 #stickyCta{display:none}
@@ -170,10 +181,10 @@ section{padding:40px 0}.soft{background:var(--wash)}
 <h1>Pare de roncar e devolva o <em>silêncio</em> pro seu quarto — com 5 minutos por noite, começando hoje.</h1>
 <p class="lead">Se você ronca alto, acorda cansado como se tivesse brigado a noite toda, e já viu no olhar de quem dorme do seu lado que não aguenta mais — a culpa <b>não é da sua idade, do seu peso ou do seu nariz</b>. É de <b>um músculo esquecido da garganta</b> que ninguém te ensinou a treinar. O <b>Protocolo do Silêncio</b> acorda esse músculo em poucos minutos por noite — <b>mesmo que você ronque há anos e já tenha tentado de tudo.</b></p>
 <div class="badges"><span>✓ Sem aparelho</span><span>✓ 5 min por noite</span><span>✓ Em casa</span><span>✓ Garantia de 30 dias</span></div>
-<a class="btn big" href="#oferta">QUERO O SILÊNCIO DE VOLTA<small>Acesso imediato · garantia de 30 dias</small></a>
+<a class="btn big" href="https://pay.cakto.com.br/fedw7ft_1543036">QUERO O SILÊNCIO DE VOLTA<small>Acesso imediato · garantia de 30 dias</small></a>
 <p class="muted" style="font-size:.85rem;margin-top:10px">Hoje à noite já pode ser diferente 💤</p>
 </div>
-<div><img src="hero-ronco.webp" alt="Antes: homem roncando e esposa sem dormir. Depois: casal dormindo em paz." style="border-radius:18px;box-shadow:0 18px 50px rgba(20,49,92,.25);width:100%">
+<div><div class="heroanim"><img src="hero-ronco.webp" alt="Antes: homem roncando e esposa sem dormir. Depois: casal dormindo em paz."><div class="snore"></div><div class="relief"></div><div class="sweep"></div></div>
 <div class="muted" style="text-align:center;font-size:.85rem;margin-top:10px;font-weight:600">Do ronco que acorda a casa… ao sono em silêncio dos dois. 💤</div></div>
 </div></div></section>
 
@@ -199,7 +210,7 @@ section{padding:40px 0}.soft{background:var(--wash)}
 <div class="dcard"><img src="depo6.webp" alt="" loading="lazy"></div>
 </div>
 </div>
-<div class="wrap center"><a class="btn big" href="#oferta" style="margin-top:24px">Quero esse resultado →</a></div>
+<div class="wrap center"><a class="btn big" href="https://pay.cakto.com.br/fedw7ft_1543036" style="margin-top:24px">Quero esse resultado →</a></div>
 </section>
 
 <!-- ANTES E DEPOIS -->
@@ -220,7 +231,7 @@ section{padding:40px 0}.soft{background:var(--wash)}
 <div class="bacard"><img src="ba4.webp" alt="" loading="lazy"></div>
 </div>
 </div>
-<div class="wrap center"><a class="btn big" href="#oferta" style="margin-top:24px">Quero dormir assim →</a></div>
+<div class="wrap center"><a class="btn big" href="https://pay.cakto.com.br/fedw7ft_1543036" style="margin-top:24px">Quero dormir assim →</a></div>
 </section>
 
 <!-- MECANISMO -->
@@ -338,7 +349,7 @@ section{padding:40px 0}.soft{background:var(--wash)}
 
 </div>
 <p class="center muted" style="max-width:720px;margin:20px auto 0">Tudo 100% digital, pra ver no celular ou imprimir — mesmo que você nunca tenha feito nada parecido na vida.</p>
-<a class="btn big" href="#oferta" style="margin-top:22px">Quero o Protocolo completo →</a>
+<a class="btn big" href="https://pay.cakto.com.br/fedw7ft_1543036" style="margin-top:22px">Quero o Protocolo completo →</a>
 </div></section>
 
 <!-- AMOSTRA DO ENTREGÁVEL (faixa passando) -->
@@ -363,7 +374,7 @@ section{padding:40px 0}.soft{background:var(--wash)}
 <div class="mcard locked"><img src="ex1.webp" alt=""><div class="lk"><b>🔒</b><span>Exercício 6<br>Liberado na compra</span></div></div>
 </div>
 </div>
-<div class="wrap center"><a class="btn big" href="#oferta" style="margin-top:26px">Quero liberar todos os exercícios →</a></div>
+<div class="wrap center"><a class="btn big" href="https://pay.cakto.com.br/fedw7ft_1543036" style="margin-top:26px">Quero liberar todos os exercícios →</a></div>
 </section>
 
 <!-- PRA QUEM -->
@@ -456,7 +467,7 @@ section{padding:40px 0}.soft{background:var(--wash)}
     imgs.forEach(function(el){
       var card = el.closest('.mcard, .dcard, .bacard') || el;
       card.classList.add('clickable');
-      card.addEventListener('click', function(){ location.hash = '#oferta'; });
+      card.addEventListener('click', function(){ location.href = 'https://pay.cakto.com.br/fedw7ft_1543036'; });
     });
   } catch(e){}
 })();
