@@ -180,7 +180,7 @@ section{padding:40px 0}.soft{background:var(--wash)}
 <p class="lead">Se você ronca alto, acorda cansado como se tivesse brigado a noite toda, e já viu no olhar de quem dorme do seu lado que não aguenta mais — a culpa <b>não é da sua idade, do seu peso ou do seu nariz</b>. É de <b>um músculo esquecido da garganta</b> que ninguém te ensinou a treinar. O <b>Protocolo do Silêncio</b> acorda esse músculo em poucos minutos por noite — <b>mesmo que você ronque há anos e já tenha tentado de tudo.</b></p>
 <p class="lead" style="font-size:1.02rem;margin-top:-6px"><b>Os primeiros ajustes já mudam o barulho na primeira noite</b> — e o treino firma a garganta nas primeiras semanas.</p>
 <div class="badges"><span>✓ Sem aparelho</span><span>✓ 5 min por noite</span><span>✓ Em casa</span><span>✓ Garantia de 30 noites</span></div>
-<a class="btn big" href="https://pay.cakto.com.br/fedw7ft_1543036">QUERO O SILÊNCIO DE VOLTA<small>Acesso imediato · garantia de 30 noites</small></a>
+<a class="btn big" href="#oferta">QUERO O SILÊNCIO DE VOLTA<small>Veja como funciona · garantia de 30 noites</small></a>
 <p class="muted" style="font-size:.85rem;margin-top:10px">Hoje à noite já pode ser diferente 💤</p>
 </div>
 <div><div class="heroanim"><img src="hero-ronco.webp" alt="Antes: homem roncando e esposa sem dormir. Depois: casal dormindo em paz."><div class="snore"></div><div class="relief"></div><div class="sweep"></div></div>
@@ -477,19 +477,21 @@ section{padding:40px 0}.soft{background:var(--wash)}
         if (inApp && isAndroid){ e.preventDefault(); go(a.getAttribute('href')); }
       });
     });
-    // imagens clicáveis -> checkout (mesmo escape)
-    var imgs = document.querySelectorAll('.hero img, .dcard img, .mcard img, .bacard img, img[src*="kit"], img[src*="tablet"], img[src*="hero-ronco"]');
+    // rola suave até a oferta
+    function toOffer(){ var o=document.getElementById('oferta'); if(o) o.scrollIntoView({behavior:'smooth'}); }
+    // imagens clicáveis -> checkout (mesmo escape). OBS: hero NÃO vai pro checkout, vai pra oferta.
+    var imgs = document.querySelectorAll('.dcard img, .mcard img, .bacard img, img[src*="kit"], img[src*="tablet"]');
     imgs.forEach(function(el){
       var card = el.closest('.mcard, .dcard, .bacard') || el;
       card.classList.add('clickable');
       card.addEventListener('click', function(){ go(CO); });
     });
-    // captura toques "mortos" no texto do hero -> checkout (sem atrapalhar os links/CTA)
-    var heroText = document.querySelector('.hero .grid > div');
-    if (heroText){
-      heroText.style.cursor = 'pointer';
-      heroText.addEventListener('click', function(e){
-        if (!e.target.closest('a')) go(CO);
+    // topo (hero): imagem e toques "mortos" no texto levam a pessoa a LER a oferta (não pro checkout)
+    var heroWrap = document.querySelector('.hero .grid');
+    if (heroWrap){
+      heroWrap.style.cursor = 'pointer';
+      heroWrap.addEventListener('click', function(e){
+        if (!e.target.closest('a')) toOffer();
       });
     }
   } catch(e){}
